@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | BidSpirit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">>
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link active">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <a href="sitemap.html" class="nav-link">Sitemap</a>
+</nav>
+
+<section class="section">
+    <div class="about-content">
+        <p class="gold-text">OUR HERITAGE & MISSION</p>
+        <h2>About BidSpirit</h2>
+        <p>BidSpirit is the world’s leading online marketplace for fine art, antiques, furniture, and collectibles. We make it effortless for collectors from around the globe to discover and acquire the items they are most passionate about all in one place.</p>
+        <p style="margin-top: 15px;">As a smart and modern substitute to manual auctions, BidSpirit provides real-time pricing and wider bidder participation, maximizing selling rates while eliminating lengthy auction paperwork.</p>
+    </div>
+
+    <div class="contact-info" style="max-width: 750px; margin: 0 auto; text-align: center;">
+        <p class="gold-text">CORPORATE HEADQUARTERS</p>
+        <h3>Organization Details</h3>
+        <p><strong>Organization Name:</strong> BidSpirit International E-Auctions</p>
+        <p><strong>Email ID:</strong> info@bidspirit.com</p>
+        <p><strong>Contact Number:</strong> +92 300 1234567</p>
+        <p><strong>Address:</strong> Plot 42-C, Shahrah-e-Faisal, Karachi, Pakistan</p>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading...</div></div>
+<div class="modal" id="authModal"><div class="modal-box auth-box"><button class="close-btn" onclick="closeModal('authModal')">×</button><h2>Welcome to BidSpirit</h2><input type="text" id="firstName" placeholder="Enter First Name"><input type="email" id="authEmail" placeholder="Enter Email"><input type="password" id="authPassword" placeholder="Enter Password"><button class="gold-btn" onclick="loginUser()">Login / Sign Up</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>

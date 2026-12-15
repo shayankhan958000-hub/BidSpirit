@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Map & Location | BidSpirit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Clean, borderless styling for embedded dummy map & sitemap */
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+        .map-frame-wrapper {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            filter: grayscale(30%) contrast(105%);
+            transition: filter 0.4s ease;
+        }
+        .map-frame-wrapper:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+        .map-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .location-details {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 20px;
+            color: #d4d4d4;
+            font-size: 0.95rem;
+        }
+        .location-details strong {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .sitemap-grid h4 {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .sitemap-grid ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sitemap-grid ul li {
+            margin-bottom: 12px;
+        }
+        .sitemap-grid ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+            display: inline-block;
+        }
+        .sitemap-grid ul li a:hover {
+            color: #d4af37;
+            padding-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <a href="sitemap.html" class="nav-link active">Sitemap</a>
+</nav>
+
+<section class="section dark-section">
+    <!-- Embedded Dummy Location Map (No Button) -->
+    <div class="section-heading">
+        <p class="gold-text">HEADQUARTERS & GALLERY</p>
+        <h2>Auction House Location</h2>
+    </div>
+
+    <div class="location-container">
+        <div class="map-frame-wrapper">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.288961207346!2d-0.1415880233798845!3d51.50787877181342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604d6033b42a7%3A0x868122b3e302c79a!2sNew%20Bond%20St%2C%20London%2C%20UK!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div class="location-details">
+            <div><strong>Address:</strong> 42 New Bond Street, Mayfair, London W1S 2RH</div>
+            <div><strong>Viewing Hours:</strong> Mon – Sat | 10:00 AM – 6:00 PM</div>
+            <div><strong>Private Inquiries:</strong> +44 20 7946 0921</div>
+        </div>
+    </div>
+
+    <!-- Website Sitemap -->
+    <div class="section-heading">
+        <p class="gold-text">PORTAL NAVIGATION</p>
+        <h2>BidSpirit Site Map</h2>
+    </div>
+
+    <div class="sitemap-grid">
+        <div>
+            <h4>Main Marketplace</h4>
+            <ul>
+                <li><a href="index.html#home">Home & Video Showcase</a></li>
+                <li><a href="index.html#popular">Popular Auction Items</a></li>
+                <li><a href="index.html#sponsored">Sponsored Auctions</a></li>
+                <li><a href="index.html#categories">All Auction Categories</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Curated Categories</h4>
+            <ul>
+                <li><a href="index.html#categories">Fine Art & Paintings</a></li>
+                <li><a href="index.html#categories">Rare Antiques & Porcelains</a></li>
+                <li><a href="index.html#categories">Royal & Vintage Furniture</a></li>
+                <li><a href="index.html#categories">Luxury Timepieces & Collectibles</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Auctions & Exhibition</h4>
+            <ul>
+                <li><a href="upcoming.html">Upcoming Live & Online Auctions</a></li>
+                <li><a href="completed.html">Completed Auctions & Sold Archive</a></li>
+                <li><a href="gallery.html">Curated Exhibition Gallery</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Company & Support</h4>
+            <ul>
+                <li><a href="about.html">About BidSpirit & Heritage</a></li>
+                <li><a href="contact.html">Contact Us & Appraisals</a></li>
+                <li><a href="sitemap.html">Site Map & Gallery Location</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading...</div></div>
+<div class="modal" id="authModal">
+    <div class="modal-box auth-box">
+        <button class="close-btn" onclick="closeModal('authModal')">×</button>
+        <h2>Welcome to BidSpirit</h2>
+        <input type="text" id="firstName" placeholder="Enter First Name">
+        <input type="email" id="authEmail" placeholder="Enter Email">
+        <input type="password" id="authPassword" placeholder="Enter Password">
+        <button class="gold-btn" onclick="loginUser()">Login / Sign Up</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

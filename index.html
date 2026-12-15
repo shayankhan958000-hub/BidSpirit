@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidSpirit | Luxury Online Auctions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<!-- Multi-Page Navigation Bar -->
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <a href="sitemap.html" class="nav-link">Sitemap</a>
+    
+</nav>
+
+<!-- Hero Section with Video Banner -->
+<section class="hero" id="home">
+    <video class="hero-video" autoplay muted loop playsinline poster="c:\Users\asp\Downloads\Gemini_Generated_Image_37w45v37w45v37w4.jfif">
+        <source src="./video/gemini_generated_video_6229a793.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="hero-tag">✦ THE WORLD OF RARE TREASURES ✦</span>
+        <h1 class="hero-title">Discover The Art<br>Of <span>Timeless Luxury</span></h1>
+        <div class="hero-line"></div>
+        <p class="hero-description">
+            Explore Extraordinary Antiques, Masterpieces of Fine Art,
+            Elegant Furniture and Rare Collectibles. Every Treasure Has a Story. Make It Yours.
+        </p>
+        <div class="hero-buttons">
+            <a href="#popular" class="hero-btn">Explore Auctions <span>→</span></a>
+            <a href="#categories" class="hero-outline-btn">Discover Collections</a>
+        </div>
+    </div>
+</section>
+
+<!-- Personalized First Name Welcome -->
+<section class="welcome">
+    <h2 id="welcomeMessage">Welcome to BidSpirit!</h2>
+    <p>Enter your first name for a personalized luxury auction experience.</p>
+    <div class="welcome-input-group">
+        <input type="text" id="homeFirstName" placeholder="Enter your first name...">
+        <button class="gold-btn" onclick="setHomeUserName()">Personalize</button>
+    </div>
+</section>
+
+<!-- 1. Categories Section -->
+<section class="section" id="categories">
+    <div class="section-heading">
+        <p class="gold-text">EXPLORE COLLECTIONS</p>
+        <h2>Our Categories</h2>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card" onclick="filterByCategory('Fine Art')">
+            <img src="./imges/first.jfif" alt="Fine Art">
+            <div class="category-info">
+                <h3>Fine Art</h3>
+                <p>Starting from Rs. 45,000</p>
+            </div>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Antiques')">
+            <img src="./imges/second.jfif" alt="Antiques">
+            <div class="category-info">
+                <h3>Antiques</h3>
+                <p>Starting from Rs. 30,000</p>
+            </div>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Furniture')">
+            <img src="./imges/third.jfif" alt="Furniture">
+            <div class="category-info">
+                <h3>Furniture</h3>
+                <p>Starting from Rs. 60,000</p>
+            </div>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Collectibles')">
+            <img src="./imges/forth.jfif" alt="Collectibles">
+            <div class="category-info">
+                <h3>Collectibles</h3>
+                <p>Starting from Rs. 25,000</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Popular Items Section -->
+<section class="section dark-section" id="popular">
+    <div class="section-heading">
+        <p class="gold-text">EXCLUSIVE COLLECTION</p>
+        <h2>Popular Auction Items</h2>
+    </div>
+
+    <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search auction items..." oninput="renderProducts()">
+        <select id="categoryFilter" onchange="renderProducts()">
+            <option value="All">All Categories</option>
+            <option value="Fine Art">Fine Art</option>
+            <option value="Antiques">Antiques</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Collectibles">Collectibles</option>
+
+        </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- 3. Sponsored Auctions Section -->
+<section class="section" id="sponsored">
+    <div class="section-heading">
+        <p class="gold-text">FEATURED PARTNERS</p>
+        <h2>Sponsored Auctions</h2>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card" onclick="openStaticModal('Royal Mughal Miniature Painting', 'Fine Art', 'Rs. 250,000', '18th-century hand-painted gold leaf miniature artwork from the Royal Heritage Vault.', 'imges/1111.webp')">
+            <span class="badge-sponsored">SPONSORED</span>
+            <img src="imges/1111.webp" alt="Royal Mughal Painting">
+            <div class="product-body">
+                <small class="gold-text">FINE ART</small>
+                <h3>Royal Mughal Miniature</h3>
+                <p class="price">Base Price: Rs. 250,000</p>
+                <button class="gold-btn-sm">View Details</button>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openStaticModal('19th Century Victorian Brass Telescope', 'Antiques', 'Rs. 180,000', 'Authentic engraved maritime brass telescope with original mahogany tripod.', './imges/2222.webp')">
+            <span class="badge-sponsored">SPONSORED</span>
+            <img src="./imges/2222.webp" alt="Victorian Telescope">
+            <div class="product-body">
+                <small class="gold-text">ANTIQUES</small>
+                <h3>Victorian Brass Telescope</h3>
+                <p class="price">Base Price: Rs. 180,000</p>
+                <button class="gold-btn-sm">View Details</button>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="openStaticModal('Louis XVI Velvet Lounge Chair', 'Furniture', 'Rs. 320,000', 'Hand-carved gilded beechwood frame upholstered in royal emerald silk velvet.', './imges/333.jpeg')">
+            <span class="badge-sponsored">SPONSORED</span>
+            <img src="./imges/333.jpeg" alt="Louis XVI Chair">
+            <div class="product-body">
+                <small class="gold-text">FURNITURE</small>
+                <h3>Louis XVI Velvet Chair</h3>
+                <p class="price">Base Price: Rs. 320,000</p>
+                <button class="gold-btn-sm">View Details</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <p>Discover. Collect. Bid. Own.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading live date, time, and location...</div></div>
+
+<div class="modal" id="productModal">
+    <div class="modal-box">
+        <button class="close-btn" onclick="closeModal('productModal')">×</button>
+        <div id="productDetails"></div>
+    </div>
+</div>
+
+<div class="modal" id="authModal">
+    <div class="modal-box auth-box">
+        <button class="close-btn" onclick="closeModal('authModal')">×</button>
+        <h2>Welcome to BidSpirit</h2>
+        <input type="text" id="firstName" placeholder="Enter First Name" required>
+        <input type="email" id="authEmail" placeholder="Enter Email" required>
+        <input type="password" id="authPassword" placeholder="Enter Password" required>
+        <button class="gold-btn" onclick="loginUser()">Login / Sign Up</button>
+    </div>
+</div>
+
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | BidSpirit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link active">Gallery</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <a href="sitemap.html" class="nav-link">Sitemap</a>
+</nav>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="gold-text">VISUAL COLLECTION</p>
+        <h2>Curated Exhibition Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+        <img src="./imges/18.webp" alt="Classical Artwork" onclick="openStaticModal('Gallery Piece I: Renaissance Portrait', 'Fine Art', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="./imges/Gemini_Generated_Image_37w45v37w45v37w4.jfif" alt="Oil Painting" onclick="openStaticModal('Gallery Piece II: Golden Horizon', 'Fine Art', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="Luxury Furniture" onclick="openStaticModal('Gallery Piece III: Emerald Velvet Sofa', 'Furniture', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=700" alt="Ceramic Art" onclick="openStaticModal('Gallery Piece IV: Ming Dynasty Vase', 'Antiques', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=700" alt="Antique Timepiece" onclick="openStaticModal('Gallery Piece V: Swiss Brass Chronometer', 'Collectibles', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="./imges/gallery 3.jpeg" alt="Carved Chair" onclick="openStaticModal('Gallery Piece VI: Imperial Teakwood Chair', 'Furniture', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="./imges/gallery 2.jpeg" alt="Framed Art" onclick="openStaticModal('Gallery Piece VII: Royal Salon Frames', 'Fine Art', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+        <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=700" alt="Museum Sculpture" onclick="openStaticModal('Gallery Piece VIII: Classical Marble Bust', 'Antiques', 'Exhibition Showcase', 'Curated gallery showcase item from our Autumn collection.', this.src)">
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading...</div></div>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close-btn" onclick="closeModal('productModal')">×</button><div id="productDetails"></div></div></div>
+<div class="modal" id="authModal"><div class="modal-box auth-box"><button class="close-btn" onclick="closeModal('authModal')">×</button><h2>Welcome to BidSpirit</h2><input type="text" id="firstName" placeholder="Enter First Name"><input type="email" id="authEmail" placeholder="Enter Email"><input type="password" id="authPassword" placeholder="Enter Password"><button class="gold-btn" onclick="loginUser()">Login / Sign Up</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>

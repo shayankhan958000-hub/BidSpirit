@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidSpirit — Presentation Slides Video</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #07080b; color: #fff; font-family: 'Poppins', sans-serif;
+    overflow: hidden; height: 100vh; width: 100vw;
+  }
+  /* Progress Bar */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 5px; width: 0%;
+    background: linear-gradient(90deg, #d4af37, #fff3b0); z-index: 1000;
+    transition: width 0.3s linear;
+  }
+  /* Start Overlay */
+  #start-overlay {
+    position: fixed; inset: 0; z-index: 999; background: #07080b;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .play-btn {
+    background: linear-gradient(135deg, #d4af37, #9e7b18); color: #000;
+    border: none; padding: 18px 42px; font-size: 1.2rem; font-weight: 700;
+    border-radius: 50px; cursor: pointer; box-shadow: 0 0 30px rgba(212,175,55,0.5);
+  }
+  /* Slide Container */
+  .slide {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 60px; opacity: 0; transform: scale(1.08);
+    transition: opacity 1.2s ease, transform 5s ease-out;
+    background-size: cover; background-position: center;
+  }
+  .slide.active { opacity: 1; transform: scale(1); z-index: 10; }
+  .overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle, rgba(10,12,18,0.72) 0%, rgba(5,6,9,0.94) 100%);
+    z-index: -1;
+  }
+  .tag {
+    color: #d4af37; letter-spacing: 4px; text-transform: uppercase;
+    font-size: 0.95rem; margin-bottom: 12px; font-weight: 600;
+  }
+  h1 {
+    font-family: 'Cinzel', serif; font-size: 4.2rem; color: #d4af37;
+    text-shadow: 0 4px 25px rgba(0,0,0,0.8); margin-bottom: 20px;
+  }
+  h2 {
+    font-family: 'Cinzel', serif; font-size: 2.8rem; color: #f3e5ab; margin-bottom: 25px;
+  }
+  p { max-width: 800px; font-size: 1.25rem; color: #e0e0e0; line-height: 1.7; }
+  .cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
+    max-width: 1000px; width: 100%; margin-top: 20px;
+  }
+  .box {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.4);
+    padding: 25px; border-radius: 14px; backdrop-filter: blur(8px);
+  }
+  .box h3 { color: #d4af37; margin-bottom: 10px; font-size: 1.2rem; }
+  .box p { font-size: 0.95rem; color: #ccc; }
+  .footer-bar {
+    position: fixed; bottom: 18px; width: 100%; text-align: center;
+    color: rgba(212,175,55,0.7); font-size: 0.85rem; letter-spacing: 2px; z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="start-overlay">
+  <h1 style="font-size:3.2rem;">BIDSPIRIT E-PROJECT</h1>
+  <p style="margin-bottom:30px; color:#aaa;">Animated Presentation Slides Video</p>
+  <button class="play-btn" onclick="startPresentation()">▶ Play Slides Video</button>
+</div>
+
+<!-- Slide 1: Title -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">Aptech eProject Presentation</div>
+  <h1>BIDSPIRIT</h1>
+  <p>The World’s Leading Online E-Auction Marketplace for Fine Art, Antiques, Royal Furniture & Rare Collectibles.</p>
+</div>
+
+<!-- Slide 2: Problem Statement & Vision -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">01 • Project Overview</div>
+  <h2>Modernizing Global Auctions</h2>
+  <p>Replacing slow, paperwork-heavy manual auctions with a smart, responsive Single-Page Application (SPA) offering real-time pricing and global collector access.</p>
+</div>
+
+<!-- Slide 3: Core Categories -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">02 • Curated Marketplace</div>
+  <h2>Featured Auction Categories</h2>
+  <div class="cards">
+    <div class="box"><h3>🎨 Fine Art</h3><p>Authenticated oil paintings, sculptures & heritage masterpieces with base pricing.</p></div>
+    <div class="box"><h3>🏺 Antiques & Furniture</h3><p>Victorian chronometers, royal mahogany furniture & historical artifacts.</p></div>
+    <div class="box"><h3>⌚ Rare Collectibles</h3><p>Vintage cameras, coins, and limited-edition luxury items with pop-up details.</p></div>
+  </div>
+</div>
+
+<!-- Slide 4: Smart SPA Features -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">03 • Key Functionalities</div>
+  <h2>Interactive User Experience</h2>
+  <div class="cards">
+    <div class="box"><h3>👤 Personalization</h3><p>Captures user's first name for a persistent welcome greeting & live visitor counter.</p></div>
+    <div class="box"><h3>📍 HTML5 Geolocation</h3><p>Continuous bottom scrolling ticker displaying live date, time, and user location.</p></div>
+    <div class="box"><h3>⚡ Dynamic Auctions</h3><p>Popular, Sponsored, Upcoming & Completed sections with interactive product modals.</p></div>
+  </div>
+</div>
+
+<!-- Slide 5: Technology Stack -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">04 • Architecture & Tools</div>
+  <h2>Technology Stack</h2>
+  <div class="cards">
+    <div class="box"><h3>Frontend</h3><p>HTML5, CSS3, Bootstrap, JavaScript & jQuery for smooth fade-in/out menus.</p></div>
+    <div class="box"><h3>Data Layer</h3><p>Structured JSON & XML product catalogs for instant SPA rendering.</p></div>
+    <div class="box"><h3>Compatibility</h3><p>100% Responsive across Chrome, Edge, Firefox, Safari & Mobile devices.</p></div>
+  </div>
+</div>
+
+<!-- Slide 6: Outro -->
+<div class="slide" style="background-image:url('https://unsplash.com');">
+  <div class="overlay"></div>
+  <div class="tag">Thank You</div>
+  <h1>BIDSPIRIT PORTAL</h1>
+  <p>Timeless Treasures at Your Fingertips • Aptech eProject Submission</p>
+</div>
+
+<div class="footer-bar">BIDSPIRIT E-AUCTION PORTAL • PRESENTATION SHOWCASE</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  let current = 0;
+  const slideDuration = 5500; // 5.5 seconds per slide
+
+  function startPresentation() {
+    document.getElementById('start-overlay').style.display = 'none';
+    showSlide(0);
+    const totalTime = slides.length * slideDuration;
+    let elapsed = 0;
+
+    const timer = setInterval(() => {
+      elapsed += 100;
+      progress.style.width = Math.min((elapsed / totalTime) * 100, 100) + '%';
+      if (elapsed >= totalTime) clearInterval(timer);
+    }, 100);
+
+    const slideInterval = setInterval(() => {
+      current++;
+      if (current < slides.length) {
+        showSlide(current);
+      } else {
+        clearInterval(slideInterval);
+      }
+    }, slideDuration);
+  }
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+  }
+  
+</script>
+</body>
+</html>

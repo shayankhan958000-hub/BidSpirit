@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Auctions | BidSpirit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link active">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <a href="sitemap.html" class="nav-link">Sitemap</a>
+</nav>
+
+<section class="section dark-section">
+    <div class="section-heading">
+        <p class="gold-text">PAST COLLECTIONS & ARCHIVES</p>
+        <h2>Completed Auctions</h2>
+    </div>
+
+    <div class="completed-grid">
+        <div class="completed-card" onclick="openStaticModal('1920s Impressionist Oil Painting', 'Fine Art', 'Sold for Rs. 85,000', 'Hammer price achieved after 24 live bids. Verified provenance included.', 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Vintage Oil Painting</h3>
+            <p>Final Hammer Price (24 Bids)</p>
+            <strong>Rs. 85,000</strong>
+        </div>
+        <div class="completed-card" onclick="openStaticModal('Swiss Grandfather Pendulum Clock', 'Antiques', 'Sold for Rs. 120,000', 'Walnut wood casing with solid brass chime mechanism. Sold to a private collector.', 'https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Antique Pendulum Clock</h3>
+            <p>Final Hammer Price (31 Bids)</p>
+            <strong>Rs. 120,000</strong>
+        </div>
+        <div class="completed-card" onclick="openStaticModal('Hand-Carved Rosewood Cabinet', 'Furniture', 'Sold for Rs. 150,000', 'Colonial-era solid rosewood display cabinet with beveled glass doors.', 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Classic Rosewood Furniture</h3>
+            <p>Final Hammer Price (19 Bids)</p>
+            <strong>Rs. 150,000</strong>
+        </div>
+        <div class="completed-card" onclick="openStaticModal('Imperial Celadon Porcelain Bowl', 'Antiques', 'Sold for Rs. 98,000', '16th-century glazed ceramic bowl with certificate of authenticity.', 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Imperial Celadon Bowl</h3>
+            <p>Final Hammer Price (27 Bids)</p>
+            <strong>Rs. 98,000</strong>
+        </div>
+        <div class="completed-card" onclick="openStaticModal('Baroque Gilded Wall Mirror', 'Furniture', 'Sold for Rs. 135,000', 'Hand-carved gold leaf wooden frame with beveled antique glass.', 'https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Baroque Gilded Mirror</h3>
+            <p>Final Hammer Price (15 Bids)</p>
+            <strong>Rs. 135,000</strong>
+        </div>
+        <div class="completed-card" onclick="openStaticModal('Mughal Era Gold Coin Set', 'Collectibles', 'Sold for Rs. 275,000', 'Set of 3 authenticated gold mohurs in museum display casing.', 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700')">
+            <span class="sold-tag">SOLD</span>
+            <h3>Mughal Gold Coin Set</h3>
+            <p>Final Hammer Price (42 Bids)</p>
+            <strong>Rs. 275,000</strong>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading...</div></div>
+<div class="modal" id="productModal"><div class="modal-box"><button class="close-btn" onclick="closeModal('productModal')">×</button><div id="productDetails"></div></div></div>
+<div class="modal" id="authModal"><div class="modal-box auth-box"><button class="close-btn" onclick="closeModal('authModal')">×</button><h2>Welcome to BidSpirit</h2><input type="text" id="firstName" placeholder="Enter First Name"><input type="email" id="authEmail" placeholder="Enter Email"><input type="password" id="authPassword" placeholder="Enter Password"><button class="gold-btn" onclick="loginUser()">Login / Sign Up</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | BidSpirit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Clean inline validation styling */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .input-group input,
+        .input-group textarea {
+            margin-bottom: 4px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-group input.invalid,
+        .input-group textarea.invalid {
+            border-color: #ff4d4d !important;
+            box-shadow: 0 0 6px rgba(255, 77, 77, 0.3);
+        }
+        .input-group input.valid,
+        .input-group textarea.valid {
+            border-color: #2ecc71 !important;
+        }
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.8rem;
+            min-height: 16px;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+        .success-banner {
+            color: #2ecc71;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-wrapper">
+        <img src="./imges/logo1313.webp" alt="BidSpirit Emblem" class="logo-icon">
+        <div class="logo">BID<span>SPIRIT</span><small>THE ART OF AUCTION</small></div>
+    </div>
+    <div class="header-right">
+        <div class="visitor-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png" alt="Visitors" class="mini-icon">
+            <span id="visitorCount">Visitors: 1,024</span>
+        </div>
+        <span id="userName" class="user-badge">Welcome, Guest</span>
+        <button class="gold-btn" onclick="openAuth()">Login / Sign Up</button>
+    </div>
+</header>
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="upcoming.html" class="nav-link">Upcoming Auctions</a>
+    <a href="completed.html" class="nav-link">Completed Auctions</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link active">Contact Us</a>
+    <a href="sitemap.html" class="nav-link">Sitemap</a>
+</nav>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="gold-text">GET IN TOUCH</p>
+        <h2>Contact Us & Viewer Feedback</h2>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <p class="gold-text">OFFICIAL DIRECTORY</p>
+            <h3>BidSpirit Headquarters</h3>
+            <p><strong>Email ID:</strong> shayankhan958000gmali.com</p>
+            <p><strong>Contact Number:</strong> +92 3182035587</p>
+            <p><strong>Address:</strong> north nazmabad aptech, Karachi, Pakistan</p>
+            <p><strong>Auction Support Hours:</strong> Monday – Saturday (9:00 AM – 9:00 PM PKT)</p>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+            <p class="gold-text">WE VALUE YOUR OPINION</p>
+            <h3>Submit Viewer Feedback</h3>
+
+            <div class="input-group">
+                <input type="text" id="fbName" placeholder="Your Name">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="fbEmail" placeholder="Your Email">
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="input-group">
+                <textarea id="fbMessage" placeholder="Write your feedback..."></textarea>
+                <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <button class="gold-btn" type="submit">Submit Feedback</button>
+            <p class="success-banner" id="formSuccess">Thank you! Your feedback has been submitted successfully.</p>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BID<span>SPIRIT</span></div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="completed.html">Completed</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="sitemap.html">Sitemap</a>
+    </div>
+    <p>© 2026 BidSpirit. All Rights Reserved.</p>
+</footer>
+
+<div class="ticker"><div class="ticker-content" id="tickerText">Loading...</div></div>
+<div class="modal" id="authModal">
+    <div class="modal-box auth-box">
+        <button class="close-btn" onclick="closeModal('authModal')">×</button>
+        <h2>Welcome to BidSpirit</h2>
+        <input type="text" id="firstName" placeholder="Enter First Name">
+        <input type="email" id="authEmail" placeholder="Enter Email">
+        <input type="password" id="authPassword" placeholder="Enter Password">
+        <button class="gold-btn" onclick="loginUser()">Login / Sign Up</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    const feedbackForm = document.getElementById('feedbackForm');
+    const fbName = document.getElementById('fbName');
+    const fbEmail = document.getElementById('fbEmail');
+    const fbMessage = document.getElementById('fbMessage');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function setError(input, errorEl, message) {
+        input.classList.add('invalid');
+        input.classList.remove('valid');
+        errorEl.textContent = message;
+    }
+
+    function setValid(input, errorEl) {
+        input.classList.remove('invalid');
+        input.classList.add('valid');
+        errorEl.textContent = '';
+    }
+
+    // Name Validation (Blocks dots '.', numbers, and special characters)
+    function validateName() {
+        const val = fbName.value.trim();
+        const lettersOnlyRegex = /^[A-Za-z\s]+$/;
+
+        if (val === '') {
+            setError(fbName, nameError, 'Name is required.');
+            return false;
+        }
+        if (val.includes('.')) {
+            setError(fbName, nameError, 'Dots (.) are not allowed in the name.');
+            return false;
+        }
+        if (!lettersOnlyRegex.test(val)) {
+            setError(fbName, nameError, 'Only letters and spaces are allowed.');
+            return false;
+        }
+        if (val.length < 3) {
+            setError(fbName, nameError, 'Name must be at least 3 characters long.');
+            return false;
+        }
+        setValid(fbName, nameError);
+        return true;
+    }
+
+    // Email Validation
+    function validateEmail() {
+        const val = fbEmail.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+        if (val === '') {
+            setError(fbEmail, emailError, 'Email address is required.');
+            return false;
+        }
+        if (!emailRegex.test(val)) {
+            setError(fbEmail, emailError, 'Please enter a valid email address (e.g., user@example.com).');
+            return false;
+        }
+        setValid(fbEmail, emailError);
+        return true;
+    }
+
+    // Message Validation
+    function validateMessage() {
+        const val = fbMessage.value.trim();
+
+        if (val === '') {
+            setError(fbMessage, messageError, 'Feedback message cannot be empty.');
+            return false;
+        }
+        if (val.length < 10) {
+            setError(fbMessage, messageError, 'Please write at least 10 characters.');
+            return false;
+        }
+        setValid(fbMessage, messageError);
+        return true;
+    }
+
+    // Real-time validation while typing
+    fbName.addEventListener('input', validateName);
+    fbEmail.addEventListener('input', validateEmail);
+    fbMessage.addEventListener('input', validateMessage);
+
+    // Form Submit Validation
+    feedbackForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        formSuccess.style.display = 'none';
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
+
+        if (isNameValid && isEmailValid && isMessageValid) {
+            formSuccess.style.display = 'block';
+            feedbackForm.reset();
+            [fbName, fbEmail, fbMessage].forEach(el => el.classList.remove('valid'));
+        }
+    });
+</script>
+</body>
+</html>
